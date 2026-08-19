@@ -1,0 +1,51 @@
+{
+  "name": "CalorieBalance",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data del bilancio"
+    },
+    "daily_balance": {
+      "type": "number",
+      "description": "Bilancio calorico del giorno (positivo = surplus, negativo = deficit)"
+    },
+    "accumulated_balance": {
+      "type": "number",
+      "description": "Bilancio calorico accumulato progressivamente dal peso iniziale o dall'ultima registrazione"
+    },
+    "planned_calories": {
+      "type": "number",
+      "description": "Calorie pianificate per il giorno"
+    },
+    "consumed_calories": {
+      "type": "number",
+      "description": "Calorie consumate nel giorno"
+    },
+    "burned_calories": {
+      "type": "number",
+      "description": "Calorie bruciate (BMR + NEAT)"
+    },
+    "last_weight_log_id": {
+      "type": "string",
+      "description": "ID dell'ultima registrazione peso prima di questo record (per reset accumulo)"
+    }
+  },
+  "required": [
+    "user_id",
+    "date",
+    "daily_balance",
+    "accumulated_balance"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {},
+    "delete": {}
+  }
+}

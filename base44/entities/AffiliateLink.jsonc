@@ -1,0 +1,79 @@
+{
+  "name": "AffiliateLink",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente affiliante"
+    },
+    "affiliate_code": {
+      "type": "string",
+      "description": "Codice univoco per il link di affiliazione (es: MARCO2024)"
+    },
+    "total_referrals": {
+      "type": "number",
+      "default": 0,
+      "description": "Numero totale di affiliati portati"
+    },
+    "total_earned": {
+      "type": "number",
+      "default": 0,
+      "description": "Totale guadagnato in EUR"
+    },
+    "available_balance": {
+      "type": "number",
+      "default": 0,
+      "description": "Credito disponibile per prelievo/uso in EUR"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se il link \u00e8 attivo (disattivato se subscription cancellata)"
+    },
+    "stripe_connect_account_id": {
+      "type": "string",
+      "description": "Stripe Connect Account ID per prelievi"
+    },
+    "onboarding_completed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se ha completato onboarding Stripe Connect"
+    }
+  },
+  "required": [
+    "user_id",
+    "affiliate_code"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

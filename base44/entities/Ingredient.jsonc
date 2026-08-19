@@ -1,0 +1,133 @@
+{
+  "name": "Ingredient",
+  "type": "object",
+  "properties": {
+    "name_it": {
+      "type": "string",
+      "description": "Nome italiano dell'ingrediente (es: 'uovo medio intero')"
+    },
+    "name_en": {
+      "type": "string",
+      "description": "Nome inglese per ricerche in database internazionali (es: 'egg medium whole')"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "carne",
+        "pesce",
+        "latticini",
+        "uova",
+        "verdure",
+        "frutta",
+        "cereali",
+        "legumi",
+        "frutta_secca",
+        "oli_grassi",
+        "condimenti",
+        "bevande",
+        "altro"
+      ],
+      "description": "Categoria dell'ingrediente"
+    },
+    "calories_per_100g": {
+      "type": "number",
+      "description": "Calorie per 100g/100ml di prodotto"
+    },
+    "protein_per_100g": {
+      "type": "number",
+      "description": "Proteine in grammi per 100g/100ml"
+    },
+    "carbs_per_100g": {
+      "type": "number",
+      "description": "Carboidrati in grammi per 100g/100ml"
+    },
+    "fat_per_100g": {
+      "type": "number",
+      "description": "Grassi in grammi per 100g/100ml"
+    },
+    "fiber_per_100g": {
+      "type": "number",
+      "description": "Fibre in grammi per 100g/100ml"
+    },
+    "verified": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se i dati sono stati verificati da database ufficiali"
+    },
+    "data_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Fonti dei dati (es: ['USDA', 'CREA', 'INRAN'])"
+    },
+    "common_portions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "grams": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "Porzioni comuni con equivalenza in grammi (es: [{description: 'uovo medio', grams: 60}, {description: 'uovo grande', grams: 70}])"
+    },
+    "suitable_for_diets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "mediterranean",
+          "low_carb",
+          "soft_low_carb",
+          "paleo",
+          "keto",
+          "carnivore",
+          "vegetarian",
+          "vegan"
+        ]
+      },
+      "description": "Diete per cui questo ingrediente \u00e8 adatto"
+    },
+    "usage_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Quante volte questo ingrediente \u00e8 stato usato nelle ricette"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Note aggiuntive sull'ingrediente"
+    }
+  },
+  "required": [
+    "name_it",
+    "name_en",
+    "category",
+    "calories_per_100g",
+    "protein_per_100g",
+    "carbs_per_100g",
+    "fat_per_100g"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

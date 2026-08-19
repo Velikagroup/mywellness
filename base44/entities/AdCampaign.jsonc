@@ -1,0 +1,88 @@
+{
+  "name": "AdCampaign",
+  "type": "object",
+  "properties": {
+    "platform": {
+      "type": "string",
+      "enum": [
+        "meta",
+        "tiktok",
+        "pinterest",
+        "google"
+      ],
+      "description": "Piattaforma pubblicitaria"
+    },
+    "campaign_id": {
+      "type": "string",
+      "description": "ID campagna dalla piattaforma"
+    },
+    "campaign_name": {
+      "type": "string",
+      "description": "Nome della campagna"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "paused",
+        "ended"
+      ],
+      "default": "active",
+      "description": "Stato campagna"
+    },
+    "daily_budget": {
+      "type": "number",
+      "description": "Budget giornaliero in EUR"
+    },
+    "total_budget": {
+      "type": "number",
+      "description": "Budget totale in EUR"
+    },
+    "objective": {
+      "type": "string",
+      "description": "Obiettivo campagna"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data inizio campagna"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data fine campagna"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se la sincronizzazione \u00e8 attiva"
+    }
+  },
+  "required": [
+    "platform",
+    "campaign_id",
+    "campaign_name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

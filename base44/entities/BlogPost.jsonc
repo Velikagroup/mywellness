@@ -1,0 +1,101 @@
+{
+  "name": "BlogPost",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Titolo dell'articolo"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly slug per l'articolo"
+    },
+    "meta_description": {
+      "type": "string",
+      "description": "Meta description per SEO (150-160 caratteri)"
+    },
+    "meta_keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Keywords per SEO"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "dimagrimento",
+        "nutrizione",
+        "allenamento",
+        "benessere",
+        "motivazione"
+      ],
+      "description": "Categoria dell'articolo"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "it",
+        "en",
+        "es",
+        "pt",
+        "de",
+        "fr"
+      ],
+      "default": "it",
+      "description": "Lingua dell'articolo"
+    },
+    "original_article_id": {
+      "type": "string",
+      "description": "ID dell'articolo originale (per le traduzioni)"
+    },
+    "reading_time": {
+      "type": "number",
+      "description": "Tempo di lettura in minuti"
+    },
+    "content": {
+      "type": "string",
+      "description": "Contenuto completo dell'articolo in HTML/Markdown"
+    },
+    "author": {
+      "type": "string",
+      "default": "Team MyWellness",
+      "description": "Autore dell'articolo"
+    },
+    "published": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se l'articolo \u00e8 pubblicato"
+    },
+    "views": {
+      "type": "number",
+      "default": 0,
+      "description": "Numero di visualizzazioni"
+    }
+  },
+  "required": [
+    "title",
+    "slug",
+    "meta_description",
+    "content",
+    "category"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

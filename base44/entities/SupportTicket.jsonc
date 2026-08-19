@@ -1,0 +1,136 @@
+{
+  "name": "SupportTicket",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente che ha creato il ticket"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email dell'utente"
+    },
+    "user_plan": {
+      "type": "string",
+      "description": "Piano abbonamento utente"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Oggetto del ticket"
+    },
+    "message": {
+      "type": "string",
+      "description": "Messaggio dell'utente"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "tecnico",
+        "abbonamento",
+        "generale",
+        "feedback",
+        "fatturazione",
+        "funzionalita",
+        "altro"
+      ],
+      "description": "Categoria del ticket"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "normale",
+        "premium"
+      ],
+      "default": "normale",
+      "description": "Priorit\u00e0 basata sul piano"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "aperto",
+        "in_lavorazione",
+        "risolto",
+        "chiuso"
+      ],
+      "default": "aperto",
+      "description": "Stato del ticket"
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Email dell'operatore assegnato"
+    },
+    "customer_language": {
+      "type": "string",
+      "default": "it",
+      "description": "Lingua del cliente (it, en, es, fr, de)"
+    },
+    "ai_response": {
+      "type": "string",
+      "description": "Risposta automatica generata dall'AI"
+    },
+    "ai_resolved": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se l'utente ha confermato che la risposta AI \u00e8 stata sufficiente"
+    },
+    "admin_response": {
+      "type": "string",
+      "description": "Risposta dell'admin"
+    },
+    "first_response_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Quando \u00e8 stata data la prima risposta (admin o AI)"
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data di chiusura"
+    }
+  },
+  "required": [
+    "user_id",
+    "user_email",
+    "subject",
+    "message",
+    "category"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "custom_role": "customer_support"
+          }
+        }
+      ]
+    },
+    "update": {},
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "custom_role": "customer_support"
+          }
+        }
+      ]
+    }
+  }
+}

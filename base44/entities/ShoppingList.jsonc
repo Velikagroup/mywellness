@@ -1,0 +1,78 @@
+{
+  "name": "ShoppingList",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente"
+    },
+    "week_start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data di inizio della settimana"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Nome dell'ingrediente"
+          },
+          "quantity": {
+            "type": "number",
+            "description": "Quantit\u00e0 totale"
+          },
+          "unit": {
+            "type": "string",
+            "description": "Unit\u00e0 di misura"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "frutta_verdura",
+              "carne_pesce",
+              "latticini_uova",
+              "cereali_pasta",
+              "legumi_frutta_secca",
+              "condimenti_spezie",
+              "bevande",
+              "altro"
+            ],
+            "description": "Categoria culinaria"
+          },
+          "checked": {
+            "type": "boolean",
+            "default": false,
+            "description": "Se l'articolo \u00e8 stato preso"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Giorni in cui serve questo ingrediente"
+          }
+        }
+      },
+      "description": "Lista degli ingredienti organizzata"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Ultimo aggiornamento"
+    }
+  },
+  "required": [
+    "user_id",
+    "week_start_date",
+    "items"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {},
+    "delete": {}
+  }
+}

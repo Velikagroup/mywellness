@@ -1,0 +1,201 @@
+{
+  "name": "BroadcastEmail",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome della campagna email"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Oggetto dell'email"
+    },
+    "greeting": {
+      "type": "string",
+      "description": "Saluto iniziale"
+    },
+    "main_content": {
+      "type": "string",
+      "description": "Contenuto principale dell'email"
+    },
+    "call_to_action_text": {
+      "type": "string",
+      "description": "Testo del pulsante CTA"
+    },
+    "call_to_action_url": {
+      "type": "string",
+      "description": "URL del pulsante CTA"
+    },
+    "footer_text": {
+      "type": "string",
+      "description": "Testo del footer"
+    },
+    "from_email": {
+      "type": "string",
+      "default": "info@projectmywellness.com",
+      "description": "Email mittente"
+    },
+    "reply_to_email": {
+      "type": "string",
+      "default": "no-reply@projectmywellness.com",
+      "description": "Email di risposta"
+    },
+    "filters": {
+      "type": "object",
+      "description": "Filtri combinabili per segmentare i destinatari",
+      "properties": {
+        "subscription_status": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "trial",
+              "active",
+              "expired",
+              "cancelled"
+            ]
+          },
+          "description": "Filtra per stato abbonamento"
+        },
+        "subscription_plan": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "base",
+              "pro",
+              "premium"
+            ]
+          },
+          "description": "Filtra per piano abbonamento"
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "it",
+              "en",
+              "es",
+              "fr",
+              "de",
+              "pt"
+            ]
+          },
+          "description": "Filtra per lingua"
+        },
+        "inactive_days": {
+          "type": "number",
+          "description": "Utenti inattivi da X giorni (es: 7)"
+        },
+        "quiz_abandoned": {
+          "type": "boolean",
+          "description": "Utenti con quiz abbandonato"
+        },
+        "trial_setup_abandoned": {
+          "type": "boolean",
+          "description": "Utenti con trial setup abbandonato"
+        },
+        "pricing_visited": {
+          "type": "boolean",
+          "description": "Utenti che hanno visitato pricing senza acquistare"
+        },
+        "checkout_abandoned": {
+          "type": "boolean",
+          "description": "Utenti con checkout abbandonato"
+        },
+        "trial_expired_no_conversion": {
+          "type": "boolean",
+          "description": "Trial scaduti senza conversione"
+        },
+        "goal_achievers": {
+          "type": "boolean",
+          "description": "Utenti che hanno raggiunto obiettivi"
+        },
+        "workout_streak": {
+          "type": "boolean",
+          "description": "Utenti con streak allenamenti"
+        },
+        "no_workout_week": {
+          "type": "boolean",
+          "description": "Utenti senza workout questa settimana"
+        },
+        "renewal_days": {
+          "type": "number",
+          "description": "Giorni al rinnovo (1, 3, 7)"
+        },
+        "milestone_days": {
+          "type": "number",
+          "description": "Milestone giorni utilizzo (30, 60, 90)"
+        },
+        "purchased_landing_offer": {
+          "type": "boolean",
+          "description": "Ha acquistato landing offer"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "scheduled",
+        "sent",
+        "sending"
+      ],
+      "default": "draft",
+      "description": "Stato della campagna"
+    },
+    "scheduled_for": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data e ora programmata per l'invio"
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data e ora di invio effettivo"
+    },
+    "recipients_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Numero di destinatari"
+    },
+    "sent_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Numero di email inviate con successo"
+    },
+    "error_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Numero di errori durante l'invio"
+    }
+  },
+  "required": [
+    "name",
+    "subject",
+    "main_content"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

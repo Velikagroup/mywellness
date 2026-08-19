@@ -1,0 +1,140 @@
+{
+  "name": "Transaction",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente"
+    },
+    "stripe_payment_intent_id": {
+      "type": "string",
+      "description": "Stripe Payment Intent ID"
+    },
+    "stripe_invoice_id": {
+      "type": "string",
+      "description": "Stripe Invoice ID"
+    },
+    "stripe_subscription_id": {
+      "type": "string",
+      "description": "Stripe Subscription ID"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Importo in EUR"
+    },
+    "currency": {
+      "type": "string",
+      "default": "eur",
+      "description": "Valuta"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "succeeded",
+        "failed",
+        "pending",
+        "refunded"
+      ],
+      "description": "Stato della transazione"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "subscription_payment",
+        "one_time_payment",
+        "trial_setup",
+        "refund"
+      ],
+      "description": "Tipo di transazione"
+    },
+    "plan": {
+      "type": "string",
+      "enum": [
+        "base",
+        "pro",
+        "premium",
+        "landing_offer"
+      ],
+      "description": "Piano acquistato"
+    },
+    "billing_period": {
+      "type": "string",
+      "enum": [
+        "monthly",
+        "yearly",
+        "one_time"
+      ],
+      "description": "Periodo di fatturazione"
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data del pagamento"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descrizione della transazione"
+    },
+    "traffic_source": {
+      "type": "string",
+      "enum": [
+        "paid_ads",
+        "organic_instagram",
+        "organic_facebook",
+        "organic_tiktok",
+        "organic_youtube",
+        "organic_linkedin",
+        "organic_pinterest",
+        "organic_twitter",
+        "organic_other",
+        "direct",
+        "referral"
+      ],
+      "description": "Sorgente del traffico che ha portato alla vendita"
+    },
+    "invoice_pdf_url": {
+      "type": "string",
+      "description": "URL del PDF della fattura generata"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Metadati aggiuntivi da Stripe"
+    }
+  },
+  "required": [
+    "user_id",
+    "amount",
+    "status",
+    "type",
+    "payment_date"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

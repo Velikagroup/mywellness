@@ -1,0 +1,54 @@
+{
+  "name": "PlanGenerationCredit",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente che riceve i crediti"
+    },
+    "plan_type": {
+      "type": "string",
+      "enum": [
+        "meal",
+        "workout"
+      ],
+      "description": "Tipo di piano (nutrizionale o allenamento)"
+    },
+    "credits_amount": {
+      "type": "number",
+      "description": "Numero di generazioni extra concesse"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Motivo per cui sono stati dati i crediti"
+    },
+    "granted_by": {
+      "type": "string",
+      "description": "Email dell'admin/customer service che ha concesso i crediti"
+    },
+    "expiration_month": {
+      "type": "string",
+      "description": "Mese di scadenza (formato YYYY-MM), null se non scade"
+    }
+  },
+  "required": [
+    "user_id",
+    "plan_type",
+    "credits_amount",
+    "granted_by"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "name": "MealLog",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID of the user"
+    },
+    "original_meal_id": {
+      "type": "string",
+      "description": "ID of the planned meal"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the meal"
+    },
+    "meal_type": {
+      "type": "string",
+      "enum": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack1",
+        "snack2"
+      ],
+      "description": "Type of meal"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "URL of the meal photo"
+    },
+    "detected_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Foods detected by AI"
+    },
+    "actual_calories": {
+      "type": "number",
+      "description": "Actual calories consumed"
+    },
+    "actual_protein": {
+      "type": "number",
+      "description": "Actual protein in grams"
+    },
+    "actual_carbs": {
+      "type": "number",
+      "description": "Actual carbs in grams"
+    },
+    "actual_fat": {
+      "type": "number",
+      "description": "Actual fat in grams"
+    },
+    "planned_calories": {
+      "type": "number",
+      "description": "Planned calories"
+    },
+    "delta_calories": {
+      "type": "number",
+      "description": "Difference from plan"
+    },
+    "rebalanced": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether meals were rebalanced after this"
+    },
+    "is_quick_scan": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se il pasto \u00e8 una scansione rapida dal pulsante + (non conteggiato nel bilancio giornaliero)"
+    }
+  },
+  "required": [
+    "user_id",
+    "original_meal_id",
+    "date",
+    "meal_type",
+    "actual_calories"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {},
+    "delete": {}
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "name": "AffiliateFiscalData",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente affiliante"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Nome completo"
+    },
+    "tax_id": {
+      "type": "string",
+      "description": "Codice Fiscale o Partita IVA"
+    },
+    "address": {
+      "type": "string",
+      "description": "Indirizzo completo"
+    },
+    "city": {
+      "type": "string",
+      "description": "Citt\u00e0"
+    },
+    "postal_code": {
+      "type": "string",
+      "description": "CAP"
+    },
+    "country": {
+      "type": "string",
+      "description": "Paese"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Telefono"
+    },
+    "consent_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data consenso trattamento dati fiscali"
+    }
+  },
+  "required": [
+    "user_id",
+    "full_name",
+    "tax_id",
+    "address",
+    "city",
+    "postal_code",
+    "country"
+  ],
+  "rls": {
+    "create": {
+      "user_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_id": "{{user.id}}"
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

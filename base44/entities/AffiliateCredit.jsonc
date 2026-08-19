@@ -1,0 +1,82 @@
+{
+  "name": "AffiliateCredit",
+  "type": "object",
+  "properties": {
+    "affiliate_user_id": {
+      "type": "string",
+      "description": "ID dell'utente affiliante che guadagna"
+    },
+    "referred_user_id": {
+      "type": "string",
+      "description": "ID dell'utente affiliato che ha pagato"
+    },
+    "transaction_id": {
+      "type": "string",
+      "description": "ID della Transaction che ha generato la commissione"
+    },
+    "stripe_payment_intent_id": {
+      "type": "string",
+      "description": "Stripe Payment Intent ID"
+    },
+    "amount_paid": {
+      "type": "number",
+      "description": "Importo pagato dall'affiliato in EUR"
+    },
+    "commission_amount": {
+      "type": "number",
+      "description": "Commissione 10% in EUR"
+    },
+    "commission_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "available",
+        "withdrawn",
+        "used_for_subscription"
+      ],
+      "default": "available",
+      "description": "Stato della commissione"
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data del pagamento"
+    }
+  },
+  "required": [
+    "affiliate_user_id",
+    "referred_user_id",
+    "amount_paid",
+    "commission_amount",
+    "payment_date"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "affiliate_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "name": "NutritionAnalysis",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "URL della foto della tabella nutrizionale"
+    },
+    "nome_alimento": {
+      "type": "string",
+      "description": "Nome del prodotto analizzato"
+    },
+    "score_qualita": {
+      "type": "number",
+      "description": "Score di qualit\u00e0 da 0 a 10"
+    },
+    "calorie_per_porzione": {
+      "type": "number",
+      "description": "Calorie per porzione"
+    },
+    "proteine_g": {
+      "type": "number",
+      "description": "Proteine in grammi"
+    },
+    "carboidrati_g": {
+      "type": "number",
+      "description": "Carboidrati in grammi"
+    },
+    "grassi_g": {
+      "type": "number",
+      "description": "Grassi in grammi"
+    },
+    "zuccheri_g": {
+      "type": "number",
+      "description": "Zuccheri in grammi"
+    },
+    "sale_g": {
+      "type": "number",
+      "description": "Sale in grammi"
+    },
+    "fibre_g": {
+      "type": "number",
+      "description": "Fibre in grammi"
+    },
+    "valutazione": {
+      "type": "string",
+      "description": "Valutazione testuale della qualit\u00e0"
+    },
+    "punti_forti": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Lista punti positivi"
+    },
+    "punti_deboli": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Lista punti negativi"
+    },
+    "consiglio": {
+      "type": "string",
+      "description": "Consiglio per il consumo"
+    }
+  },
+  "required": [
+    "user_id",
+    "nome_alimento"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {},
+    "delete": {}
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "name": "Influencer",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome dell'influencer"
+    },
+    "slug": {
+      "type": "string",
+      "description": "Slug per il link di tracking (es: 'mariorossi')"
+    },
+    "referral_code": {
+      "type": "string",
+      "description": "Codice referral personalizzato per tracciare utenti dal quiz (es: 'MARIO2024')"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "instagram",
+        "tiktok",
+        "youtube",
+        "facebook",
+        "linkedin",
+        "twitter",
+        "podcast",
+        "blog",
+        "altro"
+      ],
+      "description": "Piattaforma principale dell'influencer"
+    },
+    "follower_count": {
+      "type": "number",
+      "description": "Numero di follower"
+    },
+    "cost_per_post": {
+      "type": "number",
+      "description": "Costo per post/collaborazione in EUR"
+    },
+    "total_spent": {
+      "type": "number",
+      "default": 0,
+      "description": "Totale speso per questo influencer in EUR"
+    },
+    "contract_type": {
+      "type": "string",
+      "enum": [
+        "one_time",
+        "monthly",
+        "performance",
+        "barter"
+      ],
+      "description": "Tipo di contratto"
+    },
+    "commission_rate": {
+      "type": "number",
+      "description": "Percentuale commissione se performance-based"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se l'influencer \u00e8 attivo"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data inizio collaborazione"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data fine collaborazione (se applicabile)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Note sulla collaborazione"
+    },
+    "contact_info": {
+      "type": "string",
+      "description": "Email o contatto dell'influencer"
+    },
+    "referral_code_confirmed_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Contatore: quante volte il codice \u00e8 stato inserito e confermato nel quiz"
+    },
+    "email_registered_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Contatore: quanti utenti hanno completato il quiz e registrato email con questo codice"
+    },
+    "subscription_activated_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Contatore: quanti utenti hanno attivato subscription (trial/mensile/annuale) con questo codice"
+    }
+  },
+  "required": [
+    "name",
+    "slug",
+    "platform"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

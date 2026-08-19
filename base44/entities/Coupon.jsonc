@@ -1,0 +1,92 @@
+{
+  "name": "Coupon",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "The unique code for the coupon (e.g., SUMMER20)."
+    },
+    "discount_type": {
+      "type": "string",
+      "enum": [
+        "percentage",
+        "lifetime_free"
+      ],
+      "default": "percentage",
+      "description": "The type of discount. 'lifetime_free' makes the app free forever for a specific user."
+    },
+    "discount_value": {
+      "type": "number",
+      "description": "The value of the discount (e.g., 10 for 10%). Not used for lifetime_free."
+    },
+    "assigned_to_email": {
+      "type": "string",
+      "description": "Email of the user this coupon is assigned to (required for lifetime_free coupons)."
+    },
+    "assigned_plan": {
+      "type": "string",
+      "enum": [
+        "base",
+        "pro",
+        "premium"
+      ],
+      "description": "Which plan to grant for lifetime_free coupons."
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the coupon is currently active and can be used."
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date",
+      "description": "The expiration date of the coupon. Can be null if it never expires."
+    },
+    "used_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the coupon was used (for lifetime_free tracking)."
+    },
+    "used_by": {
+      "type": "string",
+      "description": "User ID who used this coupon."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Internal notes about this coupon (e.g., 'Given to influencer Mario Rossi')."
+    }
+  },
+  "required": [
+    "code",
+    "discount_type"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "assigned_to_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

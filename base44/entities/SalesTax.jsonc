@@ -1,0 +1,56 @@
+{
+  "name": "SalesTax",
+  "type": "object",
+  "properties": {
+    "country_code": {
+      "type": "string",
+      "description": "Codice paese ISO (IT, US, FR, etc)"
+    },
+    "country_name": {
+      "type": "string",
+      "description": "Nome del paese"
+    },
+    "tax_rate": {
+      "type": "number",
+      "description": "Percentuale tasse (es: 22 per 22%)",
+      "default": 0
+    },
+    "tax_name": {
+      "type": "string",
+      "description": "Nome della tassa (IVA, VAT, GST, Sales Tax, etc)",
+      "default": "VAT"
+    },
+    "is_active": {
+      "type": "boolean",
+      "description": "Se la tassa \u00e8 attiva per questo paese",
+      "default": true
+    }
+  },
+  "required": [
+    "country_code",
+    "country_name",
+    "tax_rate"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

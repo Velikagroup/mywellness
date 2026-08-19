@@ -1,0 +1,57 @@
+{
+  "name": "QuickResponse",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Titolo breve della risposta veloce"
+    },
+    "content": {
+      "type": "string",
+      "description": "Contenuto della risposta"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "tecnico",
+        "abbonamento",
+        "generale",
+        "fatturazione",
+        "funzionalita"
+      ],
+      "description": "Categoria della risposta"
+    },
+    "usage_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Numero di volte che \u00e8 stata usata"
+    }
+  },
+  "required": [
+    "title",
+    "content",
+    "category"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

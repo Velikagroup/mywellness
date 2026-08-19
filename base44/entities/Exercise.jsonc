@@ -1,0 +1,127 @@
+{
+  "name": "Exercise",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The name of the exercise."
+    },
+    "name_translations": {
+      "type": "object",
+      "description": "Translations of the exercise name in different languages",
+      "properties": {
+        "it": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        },
+        "es": {
+          "type": "string"
+        },
+        "pt": {
+          "type": "string"
+        },
+        "de": {
+          "type": "string"
+        },
+        "fr": {
+          "type": "string"
+        }
+      }
+    },
+    "description": {
+      "type": "string",
+      "description": "A brief description of how to perform the exercise."
+    },
+    "muscle_groups": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Primary muscle groups targeted by the exercise."
+    },
+    "equipment": {
+      "type": "string",
+      "description": "The equipment required for the exercise (e.g., 'manubri', 'bilanciere', 'corpo_libero')."
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "description": "The difficulty level of the exercise."
+    },
+    "primary_goals": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "forza_massimale",
+          "ipertrofia",
+          "dimagrimento",
+          "resistenza",
+          "esplosivita",
+          "mobilita",
+          "cardio",
+          "riabilitazione",
+          "tonificazione"
+        ]
+      },
+      "description": "Obiettivi fitness per cui questo esercizio \u00e8 ottimale"
+    },
+    "video_url": {
+      "type": "string",
+      "description": "An optional URL to a video demonstrating the exercise."
+    },
+    "detailed_description": {
+      "type": "string",
+      "description": "Descrizione dettagliata dell'esercizio (2-3 frasi) - generata da AI"
+    },
+    "form_tips": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Consigli dettagliati sulla forma corretta (6-8 punti) - generati da AI"
+    },
+    "target_muscles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Muscoli specifici coinvolti in italiano - generati da AI"
+    },
+    "muscle_image_url": {
+      "type": "string",
+      "description": "URL immagine corpo umano con muscoli evidenziati"
+    }
+  },
+  "required": [
+    "name",
+    "muscle_groups",
+    "equipment",
+    "difficulty",
+    "primary_goals"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

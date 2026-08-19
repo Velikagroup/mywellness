@@ -1,0 +1,47 @@
+{
+  "name": "RememberMeToken",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente"
+    },
+    "token": {
+      "type": "string",
+      "description": "Token univoco per remember me"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data di scadenza del token (30 giorni)"
+    },
+    "last_used_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Ultimo utilizzo del token"
+    }
+  },
+  "required": [
+    "user_id",
+    "token",
+    "expires_at"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_id": "{{user.id}}"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "PageLink",
+  "type": "object",
+  "properties": {
+    "page_name": {
+      "type": "string",
+      "description": "Nome della pagina (es: Home, Dashboard, Quiz)"
+    },
+    "url": {
+      "type": "string",
+      "description": "URL della pagina"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descrizione della pagina"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se il link \u00e8 attivo"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "main",
+        "admin",
+        "public",
+        "user"
+      ],
+      "description": "Categoria della pagina"
+    }
+  },
+  "required": [
+    "page_name",
+    "url"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

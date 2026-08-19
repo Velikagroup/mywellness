@@ -1,0 +1,605 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "display_name": {
+      "type": "string",
+      "description": "Nome visualizzato personalizzabile dall'utente"
+    },
+    "password_reset_token": {
+      "type": "string",
+      "description": "Token per reset password"
+    },
+    "password_reset_expires": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Scadenza token reset password"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female"
+      ]
+    },
+    "birthdate": {
+      "type": "string",
+      "format": "date"
+    },
+    "height": {
+      "type": "number",
+      "description": "Height in cm"
+    },
+    "current_weight": {
+      "type": "number",
+      "description": "Current weight in kg"
+    },
+    "target_weight": {
+      "type": "number",
+      "description": "Target weight in kg"
+    },
+    "neck_circumference": {
+      "type": "number",
+      "description": "Neck circumference in cm"
+    },
+    "waist_circumference": {
+      "type": "number",
+      "description": "Waist circumference in cm"
+    },
+    "hip_circumference": {
+      "type": "number",
+      "description": "Hip circumference in cm (for females)"
+    },
+    "current_body_type": {
+      "type": "string",
+      "enum": [
+        "skinny",
+        "slim",
+        "athletic",
+        "curvy",
+        "overweight"
+      ]
+    },
+    "target_body_type": {
+      "type": "string",
+      "enum": [
+        "skinny",
+        "slim",
+        "athletic",
+        "curvy",
+        "toned"
+      ]
+    },
+    "target_zone": {
+      "type": "string",
+      "enum": [
+        "pancia",
+        "braccia",
+        "gambe",
+        "glutei",
+        "tutto"
+      ]
+    },
+    "weight_loss_speed": {
+      "type": "string",
+      "enum": [
+        "lento",
+        "moderato",
+        "veloce"
+      ]
+    },
+    "activity_level": {
+      "type": "string",
+      "enum": [
+        "sedentario",
+        "leggero",
+        "moderato",
+        "attivo",
+        "molto_attivo"
+      ]
+    },
+    "intermittent_fasting": {
+      "type": "boolean",
+      "default": false
+    },
+    "fasting_window": {
+      "type": "string",
+      "description": "e.g., 16:8, 18:6"
+    },
+    "diet_type": {
+      "type": "string",
+      "enum": [
+        "onnivoro",
+        "vegetariano",
+        "vegano",
+        "pescetariano",
+        "low_carb",
+        "keto",
+        "paleo",
+        "mediterranea"
+      ]
+    },
+    "allergies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of food allergies"
+    },
+    "favorite_foods": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of favorite foods"
+    },
+    "joint_pain": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Areas with joint pain"
+    },
+    "fitness_experience": {
+      "type": "string",
+      "enum": [
+        "principiante",
+        "intermedio",
+        "avanzato"
+      ]
+    },
+    "workout_location": {
+      "type": "string",
+      "enum": [
+        "casa",
+        "palestra",
+        "entrambi"
+      ]
+    },
+    "equipment": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Available equipment"
+    },
+    "workout_days": {
+      "type": "number",
+      "description": "Days per week for workout"
+    },
+    "session_duration": {
+      "type": "number",
+      "description": "Workout session duration in minutes"
+    },
+    "fitness_goal": {
+      "type": "string",
+      "enum": [
+        "dimagrimento",
+        "tonificazione",
+        "massa_muscolare",
+        "resistenza",
+        "forza"
+      ]
+    },
+    "subscription_plan": {
+      "type": "string",
+      "enum": [
+        "trial",
+        "standard",
+        "base",
+        "pro",
+        "premium",
+        "landing_offer"
+      ],
+      "description": "Current subscription plan"
+    },
+    "subscription_status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "trial",
+        "trialing",
+        "past_due",
+        "canceled",
+        "cancelled",
+        "unpaid",
+        "expired",
+        "payment_failed"
+      ],
+      "default": "active"
+    },
+    "subscription_start_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "subscription_end_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "subscription_period_end": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Fine del periodo di abbonamento corrente"
+    },
+    "stripe_customer_id": {
+      "type": "string"
+    },
+    "stripe_subscription_id": {
+      "type": "string"
+    },
+    "billing_period": {
+      "type": "string",
+      "enum": [
+        "monthly",
+        "yearly",
+        "one_time"
+      ],
+      "description": "Billing cycle"
+    },
+    "has_completed_quiz": {
+      "type": "boolean",
+      "default": false
+    },
+    "quiz_completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "quiz_completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "meal_plan_generated": {
+      "type": "boolean",
+      "default": false
+    },
+    "workout_plan_generated": {
+      "type": "boolean",
+      "default": false
+    },
+    "bmr": {
+      "type": "number",
+      "description": "Basal Metabolic Rate"
+    },
+    "body_fat_percentage": {
+      "type": "number",
+      "description": "Estimated body fat percentage"
+    },
+    "daily_calorie_target": {
+      "type": "number",
+      "description": "Daily calorie target based on goals"
+    },
+    "daily_calories": {
+      "type": "number",
+      "description": "Daily calorie target"
+    },
+    "custom_role": {
+      "type": "string",
+      "enum": [
+        "customer_support"
+      ],
+      "description": "Custom role for special users"
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "it",
+          "en",
+          "es",
+          "fr",
+          "de"
+        ]
+      },
+      "description": "Lingue parlate dall'operatore customer service"
+    },
+    "profile_picture_url": {
+      "type": "string",
+      "description": "URL of user's profile picture"
+    },
+    "onboarding_completed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se l'utente ha completato l'onboarding tour"
+    },
+    "terms_accepted": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se l'utente ha accettato i termini e la privacy policy"
+    },
+    "terms_accepted_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data di accettazione dei termini"
+    },
+    "last_meal_plan_generation": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data ultima generazione piano nutrizionale"
+    },
+    "meal_generations_this_month": {
+      "type": "number",
+      "default": 0,
+      "description": "Numero generazioni piano nutrizionale questo mese"
+    },
+    "last_workout_plan_generation": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data ultima generazione piano allenamento"
+    },
+    "workout_generations_this_month": {
+      "type": "number",
+      "default": 0,
+      "description": "Numero generazioni piano allenamento questo mese"
+    },
+    "meals_per_day": {
+      "type": "number",
+      "default": 5,
+      "description": "Numero di pasti al giorno"
+    },
+    "cooking_time_preference": {
+      "type": "string",
+      "enum": [
+        "veloce",
+        "medio",
+        "elaborato"
+      ],
+      "default": "medio",
+      "description": "Preferenza tempo di preparazione pasti"
+    },
+    "if_meal_timing": {
+      "type": "object",
+      "description": "Orari pasti se usa digiuno intermittente"
+    },
+    "intolerances": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Intolleranze alimentari"
+    },
+    "workout_style": {
+      "type": "string",
+      "enum": [
+        "forza",
+        "cardio",
+        "ibrido",
+        "sport_specifico"
+      ],
+      "description": "Stile di allenamento preferito"
+    },
+    "performance_oriented": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se l'utente \u00e8 orientato alla performance"
+    },
+    "sport_type": {
+      "type": "string",
+      "description": "Tipo di sport se sport_specifico"
+    },
+    "competition_level": {
+      "type": "string",
+      "enum": [
+        "amatoriale",
+        "agonistico",
+        "professionista"
+      ],
+      "description": "Livello competitivo se sport_specifico"
+    },
+    "affiliate_code": {
+      "type": "string",
+      "description": "Codice affiliato personale dell'utente"
+    },
+    "referred_by": {
+      "type": "string",
+      "description": "Codice affiliato di chi ha invitato l'utente (legacy)"
+    },
+    "referred_by_affiliate_code": {
+      "type": "string",
+      "description": "Codice affiliato di chi ha invitato l'utente"
+    },
+    "influencer_referral_code": {
+      "type": "string",
+      "description": "Codice referral dell'influencer inserito nel quiz"
+    },
+    "influencer_id": {
+      "type": "string",
+      "description": "ID dell'influencer da cui proviene l'utente"
+    },
+    "stripe_connect_account_id": {
+      "type": "string",
+      "description": "ID account Stripe Connect per affiliati"
+    },
+    "affiliate_earnings": {
+      "type": "number",
+      "default": 0,
+      "description": "Guadagni totali da affiliazione in centesimi"
+    },
+    "affiliate_balance": {
+      "type": "number",
+      "default": 0,
+      "description": "Saldo disponibile per prelievo in centesimi"
+    },
+    "coupon_applied": {
+      "type": "string",
+      "description": "Codice coupon applicato all'abbonamento"
+    },
+    "lifetime_free": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se l'utente ha accesso gratuito a vita"
+    },
+    "lifetime_free_plan": {
+      "type": "string",
+      "enum": [
+        "base",
+        "pro",
+        "premium"
+      ],
+      "description": "Piano gratuito a vita assegnato"
+    },
+    "traffic_source": {
+      "type": "string",
+      "description": "Sorgente del traffico (organic, paid, referral, etc.)"
+    },
+    "utm_source": {
+      "type": "string",
+      "description": "UTM source parameter"
+    },
+    "utm_medium": {
+      "type": "string",
+      "description": "UTM medium parameter"
+    },
+    "utm_campaign": {
+      "type": "string",
+      "description": "UTM campaign parameter"
+    },
+    "trial_ends_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data fine trial"
+    },
+    "last_payment_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data ultimo pagamento"
+    },
+    "last_payment_amount": {
+      "type": "number",
+      "description": "Importo ultimo pagamento"
+    },
+    "age": {
+      "type": "number",
+      "description": "Et\u00e0 dell'utente"
+    },
+    "current_body_fat_visual": {
+      "type": "string",
+      "description": "Body fat visuale selezionato"
+    },
+    "target_body_fat_visual": {
+      "type": "string",
+      "description": "Body fat target visuale"
+    },
+    "target_zones": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Zone target multiple"
+    },
+    "pending_plan_change": {
+      "type": "string",
+      "description": "Piano in attesa di cambio al prossimo rinnovo"
+    },
+    "pending_billing_period": {
+      "type": "string",
+      "description": "Periodo di fatturazione in attesa"
+    },
+    "timezone": {
+      "type": "string",
+      "default": "Europe/Rome",
+      "description": "Timezone IANA dell'utente (es: Europe/Rome, America/New_York, Asia/Tokyo)"
+    },
+    "preferred_language": {
+      "type": "string",
+      "enum": [
+        "it",
+        "en",
+        "es",
+        "pt",
+        "de",
+        "fr"
+      ],
+      "default": "it",
+      "description": "Lingua preferita per le comunicazioni"
+    },
+    "abandoned_email_30min_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se email registrazione senza acquisto a 30min \u00e8 stata inviata"
+    },
+    "abandoned_email_24h_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se email registrazione senza acquisto a 24h \u00e8 stata inviata"
+    },
+    "abandoned_email_72h_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se email registrazione senza acquisto a 72h \u00e8 stata inviata"
+    }
+  },
+  "required": [
+    "display_name",
+    "password_reset_token",
+    "password_reset_expires",
+    "gender",
+    "birthdate",
+    "height",
+    "current_weight",
+    "target_weight",
+    "neck_circumference",
+    "waist_circumference",
+    "hip_circumference",
+    "current_body_type",
+    "target_body_type",
+    "target_zone",
+    "weight_loss_speed",
+    "activity_level",
+    "fasting_window",
+    "diet_type",
+    "allergies",
+    "favorite_foods",
+    "joint_pain",
+    "fitness_experience",
+    "workout_location",
+    "equipment",
+    "workout_days",
+    "session_duration",
+    "fitness_goal",
+    "subscription_plan",
+    "subscription_start_date",
+    "subscription_end_date",
+    "subscription_period_end",
+    "stripe_customer_id",
+    "stripe_subscription_id",
+    "billing_period",
+    "quiz_completed_at",
+    "bmr",
+    "body_fat_percentage",
+    "daily_calorie_target",
+    "daily_calories",
+    "custom_role",
+    "languages",
+    "profile_picture_url",
+    "terms_accepted_at",
+    "last_meal_plan_generation",
+    "last_workout_plan_generation",
+    "if_meal_timing",
+    "intolerances",
+    "workout_style",
+    "sport_type",
+    "competition_level",
+    "affiliate_code",
+    "referred_by",
+    "referred_by_affiliate_code",
+    "influencer_referral_code",
+    "influencer_id",
+    "stripe_connect_account_id",
+    "coupon_applied",
+    "lifetime_free_plan",
+    "traffic_source",
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "trial_ends_at",
+    "last_payment_date",
+    "last_payment_amount",
+    "age",
+    "current_body_fat_visual",
+    "target_body_fat_visual",
+    "target_zones",
+    "pending_plan_change",
+    "pending_billing_period"
+  ]
+}

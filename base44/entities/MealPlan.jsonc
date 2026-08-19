@@ -1,0 +1,131 @@
+{
+  "name": "MealPlan",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID of the user this meal plan belongs to"
+    },
+    "day_of_week": {
+      "type": "string",
+      "enum": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "description": "Day of the week"
+    },
+    "meal_type": {
+      "type": "string",
+      "enum": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack1",
+        "snack2",
+        "snack3",
+        "snack4"
+      ],
+      "description": "Type of meal"
+    },
+    "name": {
+      "type": "string",
+      "description": "Name of the meal"
+    },
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "calories": {
+            "type": "number"
+          },
+          "protein": {
+            "type": "number"
+          },
+          "carbs": {
+            "type": "number"
+          },
+          "fat": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "List of ingredients with nutritional info"
+    },
+    "instructions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Step-by-step cooking instructions"
+    },
+    "total_calories": {
+      "type": "number",
+      "description": "Total calories for the meal"
+    },
+    "total_protein": {
+      "type": "number",
+      "description": "Total protein in grams"
+    },
+    "total_carbs": {
+      "type": "number",
+      "description": "Total carbs in grams"
+    },
+    "total_fat": {
+      "type": "number",
+      "description": "Total fat in grams"
+    },
+    "prep_time": {
+      "type": "number",
+      "description": "Preparation time in minutes"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "description": "Recipe difficulty level"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "URL to AI-generated meal image"
+    },
+    "is_cheat_meal": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se questo pasto \u00e8 un cheat meal pianificato"
+    },
+    "is_completed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se il pasto \u00e8 stato completato/mangiato"
+    }
+  },
+  "required": [
+    "day_of_week",
+    "meal_type",
+    "name"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {},
+    "delete": {}
+  }
+}

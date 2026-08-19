@@ -1,0 +1,75 @@
+{
+  "name": "AffiliateWithdrawal",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente che richiede il prelievo"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Importo richiesto in EUR"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "processing",
+        "completed",
+        "failed"
+      ],
+      "default": "pending",
+      "description": "Stato del prelievo"
+    },
+    "stripe_payout_id": {
+      "type": "string",
+      "description": "Stripe Payout ID"
+    },
+    "requested_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data richiesta"
+    },
+    "completed_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data completamento"
+    },
+    "failure_reason": {
+      "type": "string",
+      "description": "Motivo del fallimento se applicabile"
+    }
+  },
+  "required": [
+    "user_id",
+    "amount",
+    "requested_date"
+  ],
+  "rls": {
+    "create": {
+      "user_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

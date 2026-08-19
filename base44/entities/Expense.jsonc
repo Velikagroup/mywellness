@@ -1,0 +1,85 @@
+{
+  "name": "Expense",
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "server",
+        "marketing",
+        "staff",
+        "tools",
+        "infrastructure",
+        "other"
+      ],
+      "description": "Categoria della spesa"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descrizione della spesa"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Importo della spesa in EUR"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data della spesa"
+    },
+    "recurring": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se la spesa \u00e8 ricorrente"
+    },
+    "recurring_frequency": {
+      "type": "string",
+      "enum": [
+        "monthly",
+        "yearly"
+      ],
+      "description": "Frequenza se ricorrente"
+    },
+    "recurring_variable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se la spesa ricorrente ha importi variabili ogni mese"
+    },
+    "parent_expense_id": {
+      "type": "string",
+      "description": "ID della spesa ricorrente padre (per voci mensili variabili)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Note aggiuntive"
+    }
+  },
+  "required": [
+    "category",
+    "description",
+    "amount",
+    "date"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

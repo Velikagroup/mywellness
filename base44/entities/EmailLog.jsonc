@@ -1,0 +1,136 @@
+{
+  "name": "EmailLog",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente destinatario"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email destinatario"
+    },
+    "template_id": {
+      "type": "string",
+      "description": "ID del template usato"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Oggetto dell'email"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "sent",
+        "delivered",
+        "opened",
+        "clicked",
+        "bounced",
+        "failed",
+        "retry_scheduled"
+      ],
+      "default": "pending",
+      "description": "Stato invio"
+    },
+    "provider": {
+      "type": "string",
+      "enum": [
+        "sendgrid",
+        "base44_core"
+      ],
+      "default": "sendgrid",
+      "description": "Provider usato per l'invio"
+    },
+    "from_email": {
+      "type": "string",
+      "description": "Email mittente"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "it",
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt"
+      ],
+      "default": "it",
+      "description": "Lingua dell'email"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Messaggio di errore se failed"
+    },
+    "sendgrid_message_id": {
+      "type": "string",
+      "description": "ID messaggio da SendGrid"
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Quando \u00e8 stata inviata"
+    },
+    "delivered_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Quando \u00e8 stata consegnata"
+    },
+    "opened_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Quando \u00e8 stata aperta"
+    },
+    "clicked_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Quando \u00e8 stato cliccato un link"
+    },
+    "retry_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Numero di tentativi di invio"
+    },
+    "next_retry_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Prossimo tentativo schedulato"
+    },
+    "trigger_source": {
+      "type": "string",
+      "description": "Funzione/evento che ha triggerato l'email"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Dati extra (variabili template, ecc)"
+    }
+  },
+  "required": [
+    "user_email",
+    "template_id",
+    "subject"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

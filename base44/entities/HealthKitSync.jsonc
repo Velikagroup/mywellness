@@ -1,0 +1,48 @@
+{
+  "name": "HealthKitSync",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data della sincronizzazione (YYYY-MM-DD)"
+    },
+    "timezone": {
+      "type": "string",
+      "description": "IANA timezone dell'utente (es. Europe/Rome)"
+    },
+    "active_energy_burned_kcal": {
+      "type": "number",
+      "description": "Calorie attive bruciate (activeEnergyBurned da HealthKit)"
+    },
+    "step_count": {
+      "type": "number",
+      "description": "Numero di passi del giorno (opzionale)"
+    },
+    "source": {
+      "type": "string",
+      "default": "ios.healthkit",
+      "description": "Sorgente dei dati"
+    },
+    "last_sync_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp ultimo aggiornamento"
+    }
+  },
+  "required": [
+    "user_id",
+    "date",
+    "active_energy_burned_kcal"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {},
+    "delete": {}
+  }
+}

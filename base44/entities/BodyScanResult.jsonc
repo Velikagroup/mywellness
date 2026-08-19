@@ -1,0 +1,78 @@
+{
+  "name": "BodyScanResult",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente"
+    },
+    "front_photo_url": {
+      "type": "string",
+      "description": "URL foto frontale"
+    },
+    "side_photo_url": {
+      "type": "string",
+      "description": "URL foto laterale"
+    },
+    "back_photo_url": {
+      "type": "string",
+      "description": "URL foto posteriore"
+    },
+    "somatotype": {
+      "type": "string",
+      "description": "Tipo di corpo (ectomorph, mesomorph, endomorph)"
+    },
+    "body_fat_percentage": {
+      "type": "number",
+      "description": "Percentuale massa grassa"
+    },
+    "muscle_definition_score": {
+      "type": "number",
+      "description": "Score definizione muscolare (0-100)"
+    },
+    "body_age_estimate": {
+      "type": "number",
+      "description": "Stima et\u00e0 biologica"
+    },
+    "posture_assessment": {
+      "type": "string",
+      "description": "Valutazione postura"
+    },
+    "problem_areas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Aree da migliorare"
+    },
+    "strong_areas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Aree forti"
+    },
+    "skin_texture": {
+      "type": "string",
+      "description": "Texture pelle"
+    },
+    "skin_tone": {
+      "type": "string",
+      "description": "Tono pelle"
+    },
+    "swelling_percentage": {
+      "type": "number",
+      "description": "Percentuale gonfiore"
+    }
+  },
+  "required": [
+    "user_id",
+    "front_photo_url"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {},
+    "delete": {}
+  }
+}

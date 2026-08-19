@@ -1,0 +1,73 @@
+{
+  "name": "UserOnboarding",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente"
+    },
+    "discovery_source": {
+      "type": "string",
+      "enum": [
+        "instagram",
+        "tiktok",
+        "facebook",
+        "youtube",
+        "google_search",
+        "friend_recommendation",
+        "influencer",
+        "blog_article",
+        "podcast",
+        "other"
+      ],
+      "description": "Come l'utente ha scoperto MyWellness"
+    },
+    "discovery_details": {
+      "type": "string",
+      "description": "Dettagli aggiuntivi (es: nome influencer, keyword di ricerca)"
+    },
+    "onboarding_completed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se l'utente ha completato l'onboarding"
+    },
+    "current_step": {
+      "type": "number",
+      "default": 0,
+      "description": "Step corrente del tour"
+    },
+    "completed_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Quando l'utente ha completato l'onboarding"
+    }
+  },
+  "required": [
+    "user_id"
+  ],
+  "rls": {
+    "create": {
+      "user_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_id": "{{user.id}}"
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

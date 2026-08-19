@@ -1,0 +1,239 @@
+{
+  "name": "ProgressPhoto",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "URL della foto progresso (foto zona target principale)"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data della foto"
+    },
+    "weight": {
+      "type": "number",
+      "description": "Peso al momento della foto"
+    },
+    "ai_analysis": {
+      "type": "object",
+      "properties": {
+        "target_zone": {
+          "type": "string",
+          "description": "Zona corporea analizzata (es: pancia, petto, braccia)"
+        },
+        "target_photo_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "URLs delle foto della zona target (1 o 2 foto)"
+        },
+        "photo_description": {
+          "type": "object",
+          "description": "Descrizione forense dettagliata della foto corrente per confronti futuri",
+          "properties": {
+            "muscle_definition_score": {
+              "type": "number"
+            },
+            "fat_layer_thickness": {
+              "type": "string"
+            },
+            "skin_texture": {
+              "type": "string"
+            },
+            "vascularity_level": {
+              "type": "string"
+            },
+            "shape_description": {
+              "type": "string"
+            },
+            "detailed_description": {
+              "type": "string"
+            },
+            "grasso_superficiale_score": {
+              "type": "number"
+            },
+            "grasso_superficiale_note": {
+              "type": "string"
+            },
+            "definizione_muscolare_score": {
+              "type": "number"
+            },
+            "definizione_muscolare_note": {
+              "type": "string"
+            },
+            "simmetria_proporzioni_score": {
+              "type": "number"
+            },
+            "simmetria_proporzioni_note": {
+              "type": "string"
+            },
+            "qualita_pelle_score": {
+              "type": "number"
+            },
+            "qualita_pelle_note": {
+              "type": "string"
+            },
+            "gonfiore_ritenzione_score": {
+              "type": "number"
+            },
+            "gonfiore_ritenzione_note": {
+              "type": "string"
+            }
+          }
+        },
+        "body_photo_urls": {
+          "type": "object",
+          "description": "URLs delle 4 foto corpo intero per archivio",
+          "properties": {
+            "front": {
+              "type": "string"
+            },
+            "side_left": {
+              "type": "string"
+            },
+            "side_right": {
+              "type": "string"
+            },
+            "back": {
+              "type": "string"
+            }
+          }
+        },
+        "photo_hashes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Hash SHA-256 delle foto per rilevamento duplicati"
+        },
+        "comparison_result": {
+          "type": "string",
+          "enum": [
+            "first_photo",
+            "improved",
+            "maintained",
+            "regressed"
+          ],
+          "description": "Risultato del confronto con foto precedente"
+        },
+        "visible_characteristics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Caratteristiche visibili nella zona analizzata"
+        },
+        "visible_improvements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Miglioramenti visibili rispetto alla foto precedente"
+        },
+        "visible_regressions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Regressi visibili rispetto alla foto precedente"
+        },
+        "visible_differences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Differenze osservate tra lato sinistro e destro (per zone duali)"
+        },
+        "comparison_with_previous": {
+          "type": "string",
+          "description": "Confronto dettagliato con foto precedente"
+        },
+        "days_since_previous": {
+          "type": "number",
+          "description": "Giorni dalla foto precedente"
+        },
+        "overall_assessment": {
+          "type": "string",
+          "description": "Valutazione generale dei progressi"
+        },
+        "recommendations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "nutrition_recommendations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Raccomandazioni nutrizionali specifiche"
+        },
+        "workout_recommendations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Raccomandazioni di allenamento specifiche"
+        },
+        "workout_adjustment_needed": {
+          "type": "boolean"
+        },
+        "diet_adjustment_needed": {
+          "type": "boolean"
+        },
+        "motivational_message": {
+          "type": "string"
+        },
+        "plans_adjusted": {
+          "type": "boolean",
+          "description": "Se le modifiche ai piani sono state applicate"
+        },
+        "applied_changes": {
+          "type": "object",
+          "description": "Modifiche effettivamente applicate ai piani",
+          "properties": {
+            "diet": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "workout": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "proposed_changes": {
+          "type": "object",
+          "description": "Modifiche proposte dall'AI (anche se non applicate)"
+        }
+      },
+      "description": "Analisi AI della foto"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Note personali dell'utente"
+    }
+  },
+  "required": [
+    "user_id",
+    "photo_url",
+    "date"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {},
+    "delete": {}
+  }
+}

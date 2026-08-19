@@ -1,0 +1,75 @@
+{
+  "name": "CancellationFeedback",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente che ha cancellato"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email dell'utente"
+    },
+    "user_plan": {
+      "type": "string",
+      "enum": [
+        "base",
+        "pro",
+        "premium"
+      ],
+      "description": "Piano che aveva l'utente"
+    },
+    "cancellation_reason": {
+      "type": "string",
+      "enum": [
+        "troppo_costoso",
+        "non_uso_abbastanza",
+        "risultati_non_soddisfacenti",
+        "troppo_complesso",
+        "problemi_tecnici",
+        "mancano_funzionalita",
+        "preferisco_altra_app",
+        "obiettivo_raggiunto",
+        "altro"
+      ],
+      "description": "Motivo principale della cancellazione"
+    },
+    "additional_details": {
+      "type": "string",
+      "description": "Dettagli aggiuntivi scritti dall'utente (per 'altro' o note extra)"
+    },
+    "would_recommend": {
+      "type": "boolean",
+      "description": "Se consiglierebbe l'app ad altri nonostante la cancellazione"
+    },
+    "days_used": {
+      "type": "number",
+      "description": "Giorni di utilizzo prima della cancellazione"
+    }
+  },
+  "required": [
+    "user_id",
+    "user_email",
+    "cancellation_reason"
+  ],
+  "rls": {
+    "create": {
+      "user_id": "{{user.id}}"
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

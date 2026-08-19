@@ -1,0 +1,21 @@
+{
+  "name": "UnsubscribedEmail",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string",
+      "description": "Email che ha fatto unsubscribe"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Motivo dell'unsubscribe (opzionale)"
+    },
+    "source": {
+      "type": "string",
+      "description": "Da quale email broadcast si \u00e8 disiscritto"
+    }
+  },
+  "required": [
+    "email"
+  ]
+}

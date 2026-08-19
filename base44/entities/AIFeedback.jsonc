@@ -1,0 +1,74 @@
+{
+  "name": "AIFeedback",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente che ha dato il feedback"
+    },
+    "feedback_type": {
+      "type": "string",
+      "enum": [
+        "meal_plan",
+        "workout_plan",
+        "general"
+      ],
+      "default": "meal_plan",
+      "description": "Tipo di feedback"
+    },
+    "message": {
+      "type": "string",
+      "description": "Il messaggio di feedback dell'utente"
+    },
+    "context": {
+      "type": "object",
+      "description": "Contesto aggiuntivo (es: quale pasto, quale giorno)",
+      "properties": {
+        "day_of_week": {
+          "type": "string"
+        },
+        "meal_type": {
+          "type": "string"
+        },
+        "meal_name": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "reviewed",
+        "implemented"
+      ],
+      "default": "pending",
+      "description": "Stato del feedback"
+    }
+  },
+  "required": [
+    "user_id",
+    "feedback_type",
+    "message"
+  ],
+  "rls": {
+    "create": {
+      "user_id": "{{user.id}}"
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

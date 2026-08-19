@@ -1,0 +1,51 @@
+{
+  "name": "PlanGeneration",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente"
+    },
+    "plan_type": {
+      "type": "string",
+      "enum": [
+        "meal",
+        "workout"
+      ],
+      "description": "Tipo di piano generato"
+    },
+    "generation_month": {
+      "type": "string",
+      "description": "Mese di generazione (formato YYYY-MM)"
+    },
+    "subscription_plan": {
+      "type": "string",
+      "enum": [
+        "trial",
+        "base",
+        "pro",
+        "premium"
+      ],
+      "description": "Piano abbonamento al momento della generazione"
+    }
+  },
+  "required": [
+    "user_id",
+    "plan_type",
+    "generation_month"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

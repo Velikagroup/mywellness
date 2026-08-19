@@ -1,0 +1,71 @@
+{
+  "name": "UserIngredient",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nome dell'ingrediente"
+    },
+    "calories_per_100g": {
+      "type": "number",
+      "description": "Calorie per 100g"
+    },
+    "protein_per_100g": {
+      "type": "number",
+      "description": "Proteine per 100g"
+    },
+    "carbs_per_100g": {
+      "type": "number",
+      "description": "Carboidrati per 100g"
+    },
+    "fat_per_100g": {
+      "type": "number",
+      "description": "Grassi per 100g"
+    },
+    "unit": {
+      "type": "string",
+      "default": "g",
+      "description": "Unit\u00e0 di misura predefinita"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "carne_pesce",
+        "latticini_uova",
+        "frutta_verdura",
+        "cereali_pasta",
+        "legumi_frutta_secca",
+        "condimenti_spezie",
+        "bevande",
+        "altro"
+      ],
+      "description": "Categoria culinaria"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Note aggiuntive"
+    }
+  },
+  "required": [
+    "user_id",
+    "name",
+    "calories_per_100g",
+    "protein_per_100g",
+    "carbs_per_100g",
+    "fat_per_100g"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {
+      "user_id": "{{user.id}}"
+    },
+    "delete": {
+      "user_id": "{{user.id}}"
+    }
+  }
+}

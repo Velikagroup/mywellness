@@ -1,0 +1,82 @@
+{
+  "name": "WorkoutLog",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente"
+    },
+    "workout_plan_id": {
+      "type": "string",
+      "description": "ID del piano di allenamento originale"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data dell'allenamento"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se l'allenamento \u00e8 stato completato"
+    },
+    "exercises_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "exercise_name": {
+            "type": "string"
+          },
+          "sets_completed": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "set_number": {
+                  "type": "number"
+                },
+                "reps": {
+                  "type": "number"
+                },
+                "weight": {
+                  "type": "number",
+                  "description": "Peso in kg"
+                },
+                "notes": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "Log dettagliato di ogni esercizio"
+    },
+    "total_duration": {
+      "type": "number",
+      "description": "Durata effettiva in minuti"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Note personali sull'allenamento"
+    },
+    "feeling": {
+      "type": "string",
+      "enum": [
+        "excellent",
+        "good",
+        "normal",
+        "tired",
+        "exhausted"
+      ],
+      "description": "Come si \u00e8 sentito l'utente"
+    }
+  },
+  "required": [
+    "user_id",
+    "workout_plan_id",
+    "date"
+  ],
+  "rls": {}
+}

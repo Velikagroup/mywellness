@@ -1,0 +1,108 @@
+{
+  "name": "UserActivity",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID dell'utente (o email se non ancora registrato)"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "quiz_started",
+        "quiz_completed",
+        "pricing_visited",
+        "trial_setup_opened",
+        "checkout_started"
+      ],
+      "description": "Tipo di evento tracciato"
+    },
+    "event_data": {
+      "type": "object",
+      "description": "Dati aggiuntivi dell'evento (opzionale)",
+      "properties": {
+        "quiz_step": {
+          "type": "number"
+        },
+        "plan_selected": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "number"
+        }
+      }
+    },
+    "utm_params": {
+      "type": "object",
+      "description": "Parametri UTM per tracciamento marketing",
+      "properties": {
+        "utm_source": {
+          "type": "string",
+          "description": "Sorgente traffico (es: tiktok, instagram, google)"
+        },
+        "utm_medium": {
+          "type": "string",
+          "description": "Mezzo (es: cpc, social, email)"
+        },
+        "utm_campaign": {
+          "type": "string",
+          "description": "Nome campagna"
+        },
+        "utm_term": {
+          "type": "string",
+          "description": "Termine di ricerca (per ads)"
+        },
+        "utm_content": {
+          "type": "string",
+          "description": "Contenuto specifico (es: variante A/B)"
+        },
+        "ref": {
+          "type": "string",
+          "description": "Referral code o influencer slug"
+        }
+      }
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se l'azione \u00e8 stata completata (es: quiz completato, pagamento effettuato)"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Quando l'azione \u00e8 stata completata"
+    },
+    "email_24h_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se l'email 24h carrello abbandonato \u00e8 stata inviata"
+    },
+    "email_72h_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se l'email 72h (ultima occasione) \u00e8 stata inviata"
+    }
+  },
+  "required": [
+    "user_id",
+    "event_type"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

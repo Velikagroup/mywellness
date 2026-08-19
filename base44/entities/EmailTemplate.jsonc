@@ -1,0 +1,255 @@
+{
+  "name": "EmailTemplate",
+  "type": "object",
+  "properties": {
+    "template_id": {
+      "type": "string",
+      "description": "ID univoco del template (es: trial_welcome, renewal_7_days)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nome descrittivo del template"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Oggetto dell'email"
+    },
+    "preview_text": {
+      "type": "string",
+      "description": "Testo di anteprima visibile sotto l'oggetto nella inbox"
+    },
+    "header_title": {
+      "type": "string",
+      "description": "Titolo principale nell'header dell'email (es: Report Settimanale)"
+    },
+    "header_subtitle": {
+      "type": "string",
+      "description": "Sottotitolo nell'header dell'email (es: {week_range})"
+    },
+    "greeting": {
+      "type": "string",
+      "description": "Saluto iniziale (es: Ciao {user_name},)"
+    },
+    "main_content": {
+      "type": "string",
+      "description": "Contenuto principale dell'email in testo semplice"
+    },
+    "intro_text": {
+      "type": "string",
+      "description": "Testo introduttivo dopo il saluto"
+    },
+    "second_paragraph": {
+      "type": "string",
+      "description": "Secondo paragrafo del contenuto"
+    },
+    "show_features_section": {
+      "type": "boolean",
+      "default": true,
+      "description": "Mostra sezione funzionalit\u00e0 (4 box)"
+    },
+    "features_section_title": {
+      "type": "string",
+      "description": "Titolo sezione funzionalit\u00e0 (es: \u274c Ecco cosa ti stai perdendo:)"
+    },
+    "feature_1_emoji": {
+      "type": "string",
+      "description": "Emoji prima funzionalit\u00e0"
+    },
+    "feature_1_title": {
+      "type": "string",
+      "description": "Titolo prima funzionalit\u00e0"
+    },
+    "feature_1_subtitle": {
+      "type": "string",
+      "description": "Sottotitolo prima funzionalit\u00e0"
+    },
+    "feature_2_emoji": {
+      "type": "string",
+      "description": "Emoji seconda funzionalit\u00e0"
+    },
+    "feature_2_title": {
+      "type": "string",
+      "description": "Titolo seconda funzionalit\u00e0"
+    },
+    "feature_2_subtitle": {
+      "type": "string",
+      "description": "Sottotitolo seconda funzionalit\u00e0"
+    },
+    "feature_3_emoji": {
+      "type": "string",
+      "description": "Emoji terza funzionalit\u00e0"
+    },
+    "feature_3_title": {
+      "type": "string",
+      "description": "Titolo terza funzionalit\u00e0"
+    },
+    "feature_3_subtitle": {
+      "type": "string",
+      "description": "Sottotitolo terza funzionalit\u00e0"
+    },
+    "feature_4_emoji": {
+      "type": "string",
+      "description": "Emoji quarta funzionalit\u00e0"
+    },
+    "feature_4_title": {
+      "type": "string",
+      "description": "Titolo quarta funzionalit\u00e0"
+    },
+    "feature_4_subtitle": {
+      "type": "string",
+      "description": "Sottotitolo quarta funzionalit\u00e0"
+    },
+    "closing_text": {
+      "type": "string",
+      "description": "Testo di chiusura prima del box urgenza"
+    },
+    "show_urgency_box": {
+      "type": "boolean",
+      "default": true,
+      "description": "Mostra box urgenza"
+    },
+    "urgency_title": {
+      "type": "string",
+      "description": "Titolo box urgenza (es: \u23f0 Il momento \u00e8 ADESSO)"
+    },
+    "urgency_subtitle": {
+      "type": "string",
+      "description": "Sottotitolo box urgenza"
+    },
+    "show_trust_badges": {
+      "type": "boolean",
+      "default": true,
+      "description": "Mostra badge fiducia (Pagamento Sicuro, Garanzia, Attivazione)"
+    },
+    "show_weight_card": {
+      "type": "boolean",
+      "default": true,
+      "description": "Mostra card Variazione Peso"
+    },
+    "weight_card_title": {
+      "type": "string",
+      "description": "Titolo card peso (es: Variazione Peso)"
+    },
+    "show_stats_section": {
+      "type": "boolean",
+      "default": true,
+      "description": "Mostra sezione Le tue statistiche"
+    },
+    "stats_section_title": {
+      "type": "string",
+      "description": "Titolo sezione statistiche (es: \ud83d\udcc8 Le tue statistiche)"
+    },
+    "show_calories_stat": {
+      "type": "boolean",
+      "default": true,
+      "description": "Mostra statistica Calorie medie"
+    },
+    "calories_stat_label": {
+      "type": "string",
+      "description": "Label statistica calorie (es: Calorie medie/giorno)"
+    },
+    "show_workouts_stat": {
+      "type": "boolean",
+      "default": true,
+      "description": "Mostra statistica Allenamenti completati"
+    },
+    "workouts_stat_label": {
+      "type": "string",
+      "description": "Label statistica allenamenti (es: Allenamenti completati)"
+    },
+    "show_adherence_stat": {
+      "type": "boolean",
+      "default": true,
+      "description": "Mostra statistica Aderenza al piano"
+    },
+    "adherence_stat_label": {
+      "type": "string",
+      "description": "Label statistica aderenza (es: Aderenza al piano)"
+    },
+    "show_progress_stat": {
+      "type": "boolean",
+      "default": true,
+      "description": "Mostra statistica Progresso obiettivo"
+    },
+    "progress_stat_label": {
+      "type": "string",
+      "description": "Label statistica progresso (es: Progresso obiettivo)"
+    },
+    "show_progress_bar": {
+      "type": "boolean",
+      "default": true,
+      "description": "Mostra barra progresso verso obiettivo"
+    },
+    "progress_bar_title": {
+      "type": "string",
+      "description": "Titolo barra progresso (es: \ud83c\udfaf Progresso verso l'obiettivo)"
+    },
+    "progress_bar_subtitle": {
+      "type": "string",
+      "description": "Sottotitolo barra progresso (es: Rimangono {distance_remaining} kg al tuo obiettivo!)"
+    },
+    "show_motivational_message": {
+      "type": "boolean",
+      "default": true,
+      "description": "Mostra messaggio motivazionale"
+    },
+    "call_to_action_text": {
+      "type": "string",
+      "description": "Testo del pulsante CTA (es: 'Vai alla Dashboard')"
+    },
+    "call_to_action_url": {
+      "type": "string",
+      "description": "URL del pulsante CTA"
+    },
+    "footer_quote": {
+      "type": "string",
+      "description": "Citazione finale in corsivo"
+    },
+    "footer_text": {
+      "type": "string",
+      "description": "Testo del footer"
+    },
+    "from_email": {
+      "type": "string",
+      "default": "info@projectmywellness.com",
+      "description": "Email mittente"
+    },
+    "reply_to_email": {
+      "type": "string",
+      "default": "no-reply@projectmywellness.com",
+      "description": "Email di risposta"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se il template \u00e8 attivo"
+    }
+  },
+  "required": [
+    "template_id",
+    "name",
+    "subject"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "name": "AdMetric",
+  "type": "object",
+  "properties": {
+    "campaign_id": {
+      "type": "string",
+      "description": "ID della campagna"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "meta",
+        "tiktok",
+        "pinterest",
+        "google"
+      ],
+      "description": "Piattaforma"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data delle metriche"
+    },
+    "impressions": {
+      "type": "number",
+      "description": "Numero di impression"
+    },
+    "clicks": {
+      "type": "number",
+      "description": "Numero di click"
+    },
+    "spend": {
+      "type": "number",
+      "description": "Spesa in EUR"
+    },
+    "conversions": {
+      "type": "number",
+      "description": "Numero di conversioni"
+    },
+    "revenue": {
+      "type": "number",
+      "description": "Entrate generate in EUR"
+    },
+    "ctr": {
+      "type": "number",
+      "description": "Click Through Rate (%)"
+    },
+    "cpc": {
+      "type": "number",
+      "description": "Cost Per Click in EUR"
+    },
+    "cpa": {
+      "type": "number",
+      "description": "Cost Per Acquisition in EUR"
+    },
+    "roas": {
+      "type": "number",
+      "description": "Return On Ad Spend (revenue/spend)"
+    }
+  },
+  "required": [
+    "campaign_id",
+    "platform",
+    "date",
+    "spend"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

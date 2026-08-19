@@ -1,0 +1,52 @@
+{
+  "name": "WeightHistory",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID of the user this weight entry belongs to"
+    },
+    "weight": {
+      "type": "number",
+      "description": "User's weight in kg"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "The date of the weight measurement"
+    }
+  },
+  "required": [
+    "user_id",
+    "weight",
+    "date"
+  ],
+  "rls": {
+    "create": {},
+    "read": {},
+    "update": {
+      "$or": [
+        {
+          "user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
